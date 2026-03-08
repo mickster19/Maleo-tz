@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mickster Vault - Game Center</title>
+    <style>
+        /* Mpangilio wa Rangi na Fonti */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle, #1e293b, #0f172a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Container kuu yenye muonekano wa kioo (Glassmorphism) */
+        .vault-card {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            animation: slideUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Picha ya Juu */
+        .banner-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: zoomIn 1.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: #38bdf8;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        /* Vitufe (Buttons) */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 18px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* APK Button */
+        .btn-apk {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+        }
+
+        /* OBB Button */
+        .btn-obb {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Guide Button (Yenye Animation ya Pulse) */
+        .btn-guide {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3); }
+        }
+
+        /* Hover effects kwa vitufe vyote */
+        .btn:hover {
+            transform: translateY(-8px) scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Alama ya kudownload/icon */
+        .btn span {
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #64748b;
+            letter-spacing: 1px;
+        }
+
+        /* Urembo wa ziada */
+        .glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #38bdf8;
+            filter: blur(80px);
+            z-index: -1;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div class="vault-card">
+        <img src="https://files.catbox.moe/1go2io.jpg" alt="Mickster Game Banner" class="banner-img">
+
+        <h1>MICKSTER VAULT</h1>
+        <p>Pakua files zako salama na uanze kucheza.</p>
+
+        <a href="https://drive.google.com/file/d/11GRKhq0iqf0kUmK-fHSNqr4Mqm0Jeoi0/view" target="_blank" class="btn btn-apk">
+            <span>📥 DOWNLOAD APK</span>
+        </a>
+
+        <a href="https://www.mediafire.com/file/knftjglsnjrqrvi/Ivantone.traffic_Tanzania_4.3.4.zip/file" target="_blank" class="btn btn-obb">
+            <span>📂 DOWNLOAD OBB</span>
+        </a>
+
+        <a href="https://youtu.be/CwVv06POIQI?si=DyneRwMb1bbrByp6" target="_blank" class="btn btn-guide">
+            <span>🎥 JINSI YA KUSETI GAME</span>
+        </a>
+
+        <div class="footer-text">
+            © 2026 Mickster Vault | Made for Gamers
+        </div>
+    </div>
+
+</body>
+</html>
